@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STEP-UP — Your personalized health, workout & meal tracking companion. Get customized no-equipment workout plans and nutrition guidance.">
+  <title>STEP-UP | Health & Fitness Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <div class="navbar-brand">
+        <div class="logo-icon">🚀</div>
+        <span class="gradient-text">STEP-UP</span>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <div class="navbar-links">
+        <button class="nav-link" data-screen="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-link" data-screen="workout">
+          <span class="nav-icon">💪</span> Workout
+        </button>
+        <button class="nav-link" data-screen="meals">
+          <span class="nav-icon">🍽️</span> Meals
+        </button>
+        <button class="nav-link" data-screen="calories">
+          <span class="nav-icon">🔥</span> Calories
+        </button>
+        <button class="nav-link" id="resetBtn" style="color: var(--danger);">
+          <span class="nav-icon">🔄</span> Reset
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ LANDING / HERO ============ -->
+  <section id="landing" class="screen active">
+    <div class="hero-shapes">
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+      <div class="hero-shape"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Powered by Smart Algorithms
+      </div>
+      <h1 class="hero-title">
+        Your Body.<br><span class="gradient-text">Your Plan.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Get a personalized no-equipment workout and nutrition plan tailored to your body, goals, and lifestyle — all in one place.
+      </p>
+      <div class="hero-actions">
+        <button id="startBtn" class="btn btn-primary btn-lg">
+          Get Started Free →
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-value gradient-text">27+</div>
+          <div class="stat-label">Exercises</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value gradient-text">70+</div>
+          <div class="stat-label">Foods Tracked</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value gradient-text">4</div>
+          <div class="stat-label">Goal Plans</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WIZARD ============ -->
+  <section id="wizard" class="screen">
+    <div class="container">
+      <div class="wizard-container">
+
+        <!-- Progress -->
+        <div class="wizard-progress">
+          <div class="progress-dot active"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+          <div class="progress-dot"></div>
+        </div>
+        <div class="wizard-progress-bar">
+          <div class="wizard-progress-fill" style="width: 11.1%;"></div>
+        </div>
+
+        <!-- STEP 0: Basic Info -->
+        <div id="step0" class="wizard-step active">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 1 of 8</span>
+            <h2>Let's get to know you</h2>
+            <p>Tell us about yourself so we can create the perfect plan.</p>
+          </div>
+
+          <div class="mb-lg">
+            <label class="form-label">Gender</label>
+            <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="option-card selected" data-value="male">
+                <div class="option-icon">👨</div>
+                <div class="option-title">Male</div>
+                <div class="check-mark">✓</div>
+              </div>
+              <div class="option-card" data-value="female">
+                <div class="option-icon">👩</div>
+                <div class="option-title">Female</div>
+                <div class="check-mark">✓</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputAge" class="form-label">Age</label>
+            <input type="number" id="inputAge" class="form-input" placeholder="e.g. 25" min="13" max="100">
+          </div>
+
+          <div class="form-input-group">
+            <div class="form-group">
+              <label for="inputHeightFt" class="form-label">Height (feet)</label>
+              <input type="number" id="inputHeightFt" class="form-input" placeholder="e.g. 5" min="3" max="8">
+            </div>
+            <div class="form-group">
+              <label for="inputHeightIn" class="form-label">Height (inches)</label>
+              <input type="number" id="inputHeightIn" class="form-input" placeholder="e.g. 10" min="0" max="11">
+            </div>
+          </div>
+
+          <div class="form-input-group">
+            <div class="form-group">
+              <label for="inputWeight" class="form-label">Current Weight (kg)</label>
+              <input type="number" id="inputWeight" class="form-input" placeholder="e.g. 70" min="30" max="300">
+            </div>
+            <div class="form-group">
+              <label for="inputTargetWeight" class="form-label">Target Weight (kg)</label>
+              <input type="number" id="inputTargetWeight" class="form-input" placeholder="e.g. 65" min="30" max="300">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 1: Activity Level -->
+        <div id="step1" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 2 of 8</span>
+            <h2>How active are you?</h2>
+            <p>Your daily activity level helps us calibrate your plan.</p>
+          </div>
+
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="option-card" data-value="sedentary">
+              <div class="option-icon">🪑</div>
+              <div class="option-title">Sedentary</div>
+              <div class="option-desc">Desk job, minimal movement</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="lightly">
+              <div class="option-icon">🚶</div>
+              <div class="option-title">Lightly Active</div>
+              <div class="option-desc">Light walks, some movement</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="moderately">
+              <div class="option-icon">🏃</div>
+              <div class="option-title">Moderately Active</div>
+              <div class="option-desc">Regular exercise, active job</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="very">
+              <div class="option-icon">⚡</div>
+              <div class="option-title">Very Active</div>
+              <div class="option-desc">Intense daily activity</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Drinking -->
+        <div id="step2" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 3 of 8</span>
+            <h2>Do you drink alcohol?</h2>
+            <p>This helps us adjust your nutrition plan accordingly.</p>
+          </div>
+
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="option-card" data-value="never">
+              <div class="option-icon">🚫</div>
+              <div class="option-title">Never</div>
+              <div class="option-desc">I don't drink at all</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="occasionally">
+              <div class="option-icon">🍷</div>
+              <div class="option-title">Occasionally</div>
+              <div class="option-desc">Social events only</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="regularly">
+              <div class="option-icon">🍺</div>
+              <div class="option-title">Regularly</div>
+              <div class="option-desc">Few times a week</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="frequently">
+              <div class="option-icon">🥃</div>
+              <div class="option-title">Frequently</div>
+              <div class="option-desc">Almost daily</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Smoking -->
+        <div id="step3" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 4 of 8</span>
+            <h2>Do you smoke?</h2>
+            <p>Smoking affects your cardiovascular capacity and recovery.</p>
+          </div>
+
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="option-card" data-value="never">
+              <div class="option-icon">🚭</div>
+              <div class="option-title">Never</div>
+              <div class="option-desc">Non-smoker</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="occasionally">
+              <div class="option-icon">🚬</div>
+              <div class="option-title">Occasionally</div>
+              <div class="option-desc">Social smoker</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="regularly">
+              <div class="option-icon">🔥</div>
+              <div class="option-title">Regularly</div>
+              <div class="option-desc">Daily smoker</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Workout Days -->
+        <div id="step4" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 5 of 10</span>
+            <h2>How many days a week?</h2>
+            <p>Select your ideal workout frequency.</p>
+          </div>
+          <div class="options-grid" style="grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));">
+            <div class="option-card" data-value="1">
+              <div class="option-title">1</div>
+              <div class="option-desc">Day</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="2">
+              <div class="option-title">2</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="3">
+              <div class="option-title">3</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="4">
+              <div class="option-title">4</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="5">
+              <div class="option-title">5</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="6">
+              <div class="option-title">6</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="7">
+              <div class="option-title">7</div>
+              <div class="option-desc">Days</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Workout Duration -->
+        <div id="step5" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 6 of 10</span>
+            <h2>How long should each workout be?</h2>
+            <p>We'll customize your daily volume accordingly.</p>
+          </div>
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="option-card" data-value="15">
+              <div class="option-icon">⚡</div>
+              <div class="option-title">15 Min</div>
+              <div class="option-desc">Quick Burn</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="30">
+              <div class="option-icon">⏱️</div>
+              <div class="option-title">30 Min</div>
+              <div class="option-desc">Standard</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="45">
+              <div class="option-icon">🔥</div>
+              <div class="option-title">45 Min</div>
+              <div class="option-desc">Intense</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="60">
+              <div class="option-icon">💪</div>
+              <div class="option-title">60 Min</div>
+              <div class="option-desc">Max Results</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Current Body Type -->
+        <div id="step6" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 7 of 10</span>
+            <h2>What's your current body type?</h2>
+            <p>Select the one that best represents you right now.</p>
+          </div>
+          <div class="body-type-grid">
+            <div class="body-type-card" data-value="slim">
+              <img src="assets/body_slim.png" alt="Slim body type" class="body-img" loading="lazy">
+              <div class="body-label">Slim</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="average">
+              <img src="assets/body_average.png" alt="Average body type" class="body-img" loading="lazy">
+              <div class="body-label">Average</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="muscular">
+              <img src="assets/body_muscular.png" alt="Muscular body type" class="body-img" loading="lazy">
+              <div class="body-label">Muscular</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="overweight">
+              <img src="assets/body_overweight.png" alt="Overweight body type" class="body-img" loading="lazy">
+              <div class="body-label">Overweight</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 7: Goal Body Type -->
+        <div id="step7" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 8 of 10</span>
+            <h2>What's your dream body?</h2>
+            <p>Choose the physique you're working towards.</p>
+          </div>
+          <div class="body-type-grid">
+            <div class="body-type-card" data-value="lean">
+              <img src="assets/goal_lean.png" alt="Lean and toned body goal" class="body-img" loading="lazy">
+              <div class="body-label">Lean & Toned</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="athletic">
+              <img src="assets/goal_athletic.png" alt="Athletic body goal" class="body-img" loading="lazy">
+              <div class="body-label">Athletic</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="muscular">
+              <img src="assets/goal_muscular.png" alt="Muscular body goal" class="body-img" loading="lazy">
+              <div class="body-label">Muscular</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="body-type-card" data-value="shredded">
+              <img src="assets/goal_shredded.png" alt="Shredded body goal" class="body-img" loading="lazy">
+              <div class="body-label">Shredded</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 8: Injuries -->
+        <div id="step8" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 9 of 10</span>
+            <h2>Do you have any injuries?</h2>
+            <p>We'll customize your workout to avoid aggravating any existing injuries.</p>
+          </div>
+          <div class="injury-grid">
+            <div class="injury-card" data-injury="shoulder">
+              <span class="injury-icon">🦾</span>
+              <span class="injury-label">Shoulder</span>
+            </div>
+            <div class="injury-card" data-injury="knee">
+              <span class="injury-icon">🦵</span>
+              <span class="injury-label">Knee</span>
+            </div>
+            <div class="injury-card" data-injury="ankle">
+              <span class="injury-icon">🦶</span>
+              <span class="injury-label">Ankle</span>
+            </div>
+            <div class="injury-card" data-injury="neck">
+              <span class="injury-icon">🧣</span>
+              <span class="injury-label">Neck</span>
+            </div>
+            <div class="injury-card" data-injury="none">
+              <span class="injury-icon">✅</span>
+              <span class="injury-label">None</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 9: Diet Preference -->
+        <div id="step9" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 10 of 11</span>
+            <h2>What's your dietary preference?</h2>
+            <p>We'll tailor your meal plans to match your lifestyle.</p>
+          </div>
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="option-card selected" data-value="nonveg">
+              <div class="option-icon">🍗</div>
+              <div class="option-title">Non-Vegetarian</div>
+              <div class="option-desc">Includes halal meats (chicken, fish, eggs)</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="veg">
+              <div class="option-icon">🥗</div>
+              <div class="option-title">Vegetarian</div>
+              <div class="option-desc">Plant-based, dairy, eggs</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 10: Cuisine Preference -->
+        <div id="step10" class="wizard-step">
+          <div class="wizard-step-header">
+            <span class="step-number">Step 11 of 11</span>
+            <h2>What is your preferred cuisine?</h2>
+            <p>We'll customize your recipes and flavors to match.</p>
+          </div>
+          <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="option-card selected" data-value="indian">
+              <div class="option-icon">🍛</div>
+              <div class="option-title">Indian</div>
+              <div class="option-desc">Spices, Curries, Rotis</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="global">
+              <div class="option-icon">🌍</div>
+              <div class="option-title">Global</div>
+              <div class="option-desc">Mixed / Standard</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="asian">
+              <div class="option-icon">🥘</div>
+              <div class="option-title">Asian</div>
+              <div class="option-desc">Stir-fries, Rice, Tofu</div>
+              <div class="check-mark">✓</div>
+            </div>
+            <div class="option-card" data-value="mediterranean">
+              <div class="option-icon">🥙</div>
+              <div class="option-title">Mediterranean</div>
+              <div class="option-desc">Olive oil, Salads, Fish</div>
+              <div class="check-mark">✓</div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Wizard Actions -->
+        <div class="wizard-actions">
+          <button id="wizardBack" class="btn btn-secondary" style="visibility: hidden;">
+            ← Back
+          </button>
+          <button id="wizardNext" class="btn btn-primary">
+            Continue →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard" class="screen">
+    <div class="container">
+      <div class="dashboard-header">
+        <p class="greeting">Good Morning</p>
+        <h1>Your <span class="gradient-text">Dashboard</span></h1>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon cyan">📏</div>
+          </div>
+          <div class="stat-value" id="statBMI">--</div>
+          <div class="stat-label">BMI · <span id="statBMICategory">--</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon purple">🎯</div>
+          </div>
+          <div class="stat-value" id="statCalTarget">--</div>
+          <div class="stat-label">Daily Calorie Target</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon pink">🔥</div>
+          </div>
+          <div class="stat-value" id="statCalConsumed">0</div>
+          <div class="stat-label">Calories Consumed Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-icon green">💪</div>
+          </div>
+          <div class="stat-value"><span id="statWorkoutDays">--</span><small style="font-size: 0.6em; color: var(--text-tertiary);"> days</small></div>
+          <div class="stat-label"><span id="statTotalExercises">--</span> Total Exercises</div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        <div>
+          <!-- Goal Timeline -->
+          <div class="glass-card mb-lg" id="goalTimelineCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <h3>Goal Timeline</h3>
+              <div class="chip active" id="timelineType">Calculating...</div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: var(--space-md);">
+              By maintaining a daily modifier of <span id="modifierValue" style="color: var(--text-primary); font-weight: bold;">0</span> kcal, you'll reach your target weight of <span id="targetWeightText">--</span>kg in approximately <span id="estimatedDays" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.1rem;">-- days</span>.
+            </p>
+            <div class="form-group">
+              <label class="form-label" style="display: flex; justify-content: space-between;">
+                <span>Adjust Calorie Modifier</span>
+                <span id="sliderValueText">-500 kcal</span>
+              </label>
+              <input type="range" id="modifierSlider" min="-1500" max="1500" step="100" value="0" style="width: 100%; cursor: pointer;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-tertiary); margin-top: var(--space-xs);">
+                <span>Deficit</span>
+                <span>Maintain</span>
+                <span>Surplus</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workout Settings -->
+          <div class="glass-card mb-lg" id="workoutSettingsCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <h3>Workout Preferences</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+              <div class="form-group">
+                <label class="form-label">Days per Week</label>
+                <select class="form-input" id="dashboardDaysSelect" style="width: 100%;">
+                  <option value="1">1 Day</option>
+                  <option value="2">2 Days</option>
+                  <option value="3">3 Days</option>
+                  <option value="4">4 Days</option>
+                  <option value="5">5 Days</option>
+                  <option value="6">6 Days</option>
+                  <option value="7">7 Days</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duration</label>
+                <select class="form-input" id="dashboardDurationSelect" style="width: 100%;">
+                  <option value="15">15 Min</option>
+                  <option value="30">30 Min</option>
+                  <option value="45">45 Min</option>
+                  <option value="60">60 Min</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h3>💪 Today's Workout</h3>
+            <button class="btn btn-sm btn-secondary" onclick="app.navigateTo('workout')">View All</button>
+          </div>
+          <div class="glass-card no-hover" id="todayWorkoutPreview">
+            <div class="spinner"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <h3>🔥 Nutrition Today</h3>
+            <button class="btn btn-sm btn-secondary" onclick="app.navigateTo('calories')">Track</button>
+          </div>
+          <div class="glass-card no-hover" id="todayNutritionPreview">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKOUT ============ -->
+  <section id="workout" class="screen">
+    <div class="container">
+      <div class="workout-header">
+        <div>
+          <h1>Your <span class="gradient-text">Workout Plan</span></h1>
+          <p>Personalized no-equipment exercises with animated demos</p>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="workout-summary" id="workoutSummary">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Day Tabs -->
+      <div class="day-tabs" id="dayTabs"></div>
+
+      <!-- Day Content -->
+      <div id="workoutDayContent"></div>
+    </div>
+  </section>
+
+  <!-- ============ MEALS ============ -->
+  <section id="meals" class="screen">
+    <div class="container">
+      <div class="meals-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-md);">
+        <div>
+          <h1>Your <span class="gradient-text-r">Meal Plan</span></h1>
+          <p>Nutrition plan tailored to help you reach your goals.
+            <span style="font-weight: 600; color: var(--accent-purple);" id="mealPlanType"></span> ·
+            <span style="color: var(--accent-cyan);" id="mealCalTarget"></span>
+          </p>
+        </div>
+        <button id="regenerateMeals" class="btn btn-secondary">
+          🔄 Regenerate Meals
+        </button>
+      </div>
+
+      <div id="mealPlanContent">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALORIE TRACKER ============ -->
+  <section id="calories" class="screen">
+    <div class="container">
+      <div class="calorie-header">
+        <div>
+          <h1><span class="gradient-text">Calorie</span> Tracker</h1>
+          <p>Log your meals and track daily nutrition</p>
+        </div>
+      </div>
+
+      <div class="calorie-overview">
+        <!-- Calorie Ring -->
+        <div class="calorie-ring-container">
+          <div class="calorie-ring">
+            <svg viewBox="0 0 220 220">
+              <defs>
+                <linearGradient id="calorieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00d4ff"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="110" cy="110" r="100"/>
+              <circle class="ring-fill" cx="110" cy="110" r="100"/>
+            </svg>
+            <div class="ring-center">
+              <div class="consumed-value" id="calorieConsumed">0</div>
+              <div class="consumed-label" id="calorieTarget">of -- cal</div>
+              <div class="remaining" id="calorieRemaining">-- remaining</div>
+            </div>
+          </div>
+
+          <!-- Macro Rings -->
+          <div class="macros-overview">
+            <div class="macro-ring" id="proteinRing">
+              <div class="mini-ring">
+                <svg viewBox="0 0 60 60">
+                  <circle class="mini-ring-bg" cx="30" cy="30" r="25"/>
+                  <circle class="mini-ring-fill" cx="30" cy="30" r="25" style="stroke: #7c3aed;"/>
+                </svg>
+                <span class="mini-value">0g</span>
+              </div>
+              <span class="mini-label">Protein</span>
+            </div>
+            <div class="macro-ring" id="carbsRing">
+              <div class="mini-ring">
+                <svg viewBox="0 0 60 60">
+                  <circle class="mini-ring-bg" cx="30" cy="30" r="25"/>
+                  <circle class="mini-ring-fill" cx="30" cy="30" r="25" style="stroke: #f59e0b;"/>
+                </svg>
+                <span class="mini-value">0g</span>
+              </div>
+              <span class="mini-label">Carbs</span>
+            </div>
+            <div class="macro-ring" id="fatRing">
+              <div class="mini-ring">
+                <svg viewBox="0 0 60 60">
+                  <circle class="mini-ring-bg" cx="30" cy="30" r="25"/>
+                  <circle class="mini-ring-fill" cx="30" cy="30" r="25" style="stroke: #ec4899;"/>
+                </svg>
+                <span class="mini-value">0g</span>
+              </div>
+              <span class="mini-label">Fat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Food + Log -->
+        <div>
+          <!-- Search & Add -->
+          <div class="add-food-section mb-lg">
+            <h4 style="margin-bottom: var(--space-md);">➕ Add Food</h4>
+
+            <!-- Meal Type Tabs -->
+            <div class="tab-group mb-md">
+              <button class="tab-item meal-type-tab active" data-meal="breakfast">🌅 Breakfast</button>
+              <button class="tab-item meal-type-tab" data-meal="lunch">☀️ Lunch</button>
+              <button class="tab-item meal-type-tab" data-meal="dinner">🌙 Dinner</button>
+              <button class="tab-item meal-type-tab" data-meal="snacks">🍎 Snacks</button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-wrapper mb-md">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="calorieSearch" class="form-input" placeholder="Search food (e.g. chicken, rice, banana...)">
+              <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <!-- Quick Add Buttons -->
+            <div style="margin-bottom: var(--space-md);">
+              <span style="font-size: 0.8rem; color: var(--text-tertiary);">Quick Add:</span>
+              <div class="quick-add-foods">
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('eggs')">🥚 Eggs</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('banana')">🍌 Banana</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('chicken_breast')">🍗 Chicken</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('brown_rice')">🍚 Rice</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('oatmeal')">🥣 Oatmeal</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('roti')">🫓 Roti</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('dal_rice')">🍛 Dal Rice</button>
+                <button class="quick-food-btn" onclick="app.addFoodFromSearch('apple')">🍎 Apple</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Today's Log -->
+          <div class="calorie-log">
+            <h4 style="margin-bottom: var(--space-md);">📋 Today's Log</h4>
+            <div id="calorieLogEntries">
+              <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No meals logged yet</h3>
+                <p>Search or add a food above to start tracking</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Chart -->
+      <div class="glass-card no-hover mt-xl">
+        <h4 style="margin-bottom: var(--space-md);">📈 This Week</h4>
+        <div class="week-chart" id="weeklyChart"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MODALS ============ -->
+  
+  <!-- Animation Demo Modal -->
+  <div id="animationModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content video-modal">
+      <div class="modal-header">
+        <h3 id="animationModalTitle">Exercise Demo</h3>
+        <button class="close-modal" onclick="app.closeAnimationModal()">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 0; background: #000; position: relative; width: 100%; padding-bottom: 56.25%; min-height: 250px;">
+        <iframe id="ytIframe" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Modal -->
+  <div id="recipeModal" class="modal-backdrop" style="display: none;">
+    <div class="modal-content recipe-modal">
+      <div class="modal-header">
+        <h3 id="recipeModalTitle">Meal Recipe</h3>
+        <button class="close-modal" onclick="app.closeRecipeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="recipeModalBody" style="padding: var(--space-lg);">
+        <!-- Content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters) -->
+  <script src="exercise-animator.js"></script>
+  <script src="workout-engine.js"></script>
+  <script src="meal-engine.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
